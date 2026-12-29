@@ -1,12 +1,21 @@
 import { createClient } from "contentful";
 
-export const client = createClient({
-  space: import.meta.env.VITE_CONTENTFUL_SPACE_ID,
-  accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN,
-});
+const space = import.meta.env.VITE_CONTENTFUL_SPACE_ID;
+const accessToken = import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN;
+const environment = import.meta.env.VITE_CONTENTFUL_ENVIRONMENT;
+
+if (!space || !accessToken) {
+  throw new Error("Missing Contentful environment variables");
+}
+
+export const contentfulClient = createClient({
+  space,
+  accessToken,
+  environment: environment || "master",
+}).withoutUnresolvableLinks;
 
 export async function getProducts() {
-  const response = await client.getEntries({
+  const response = await contentfulClient.getEntries({
     content_type: "product",
   });
 

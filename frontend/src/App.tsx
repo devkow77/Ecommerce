@@ -1,13 +1,20 @@
-function App() {
-  return (
-    <main className="min-h-screen flex items-center justify-center bg-neutral-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold">React Ecommerce</h1>
+import { useEffect } from "react";
+import { contentfulClient } from "./lib/contentful";
+import { ProductsPage } from "./pages/ProductsPage";
 
-        <p className="mt-4 text-neutral-500">Powered by React and Contentful</p>
-      </div>
-    </main>
-  );
+function App() {
+  useEffect(() => {
+    contentfulClient
+      .getEntries({
+        content_type: "product",
+        include: 2,
+      })
+      .then((response) => {
+        console.log(response);
+      })
+      .catch(console.error);
+  }, []);
+  return <ProductsPage />;
 }
 
 export default App;
