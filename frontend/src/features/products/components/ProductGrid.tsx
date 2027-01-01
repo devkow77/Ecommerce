@@ -1,18 +1,20 @@
 import type { Product } from "../types/product.types";
-import { ProductCard } from "./ProductCard";
-import { columnClasses, type GridColumns } from "./gridColumns";
+import ProductCard from "./ProductCard";
+import { getGridColumnClasses, type GridLayout } from "./gridColumns";
 
 interface ProductGridProps {
   products: Product[];
-  columns: GridColumns;
+  layout: GridLayout;
 }
 
-export function ProductGrid({ products, columns }: ProductGridProps) {
+const ProductGrid = ({ products, layout }: ProductGridProps) => {
   return (
-    <div className={`grid gap-4 ${columnClasses[columns]}`}>
+    <div className={`grid gap-4 ${getGridColumnClasses(layout)}`}>
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
-}
+};
+
+export default ProductGrid;

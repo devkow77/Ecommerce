@@ -1,5 +1,6 @@
 import type { Product } from "../types/product.types";
 import { Heart, Plus } from "lucide-react";
+import { useFavorites } from "@/features/favorites/hooks/useFavorites";
 
 interface ProductCardProps {
   product: Product;
@@ -10,12 +11,13 @@ const priceFormatter = new Intl.NumberFormat("pl-PL", {
   currency: "PLN",
 });
 
-export function ProductCard({ product }: ProductCardProps) {
+const ProductCard = ({ product }: ProductCardProps) => {
   const image = product.images[0];
+  const { isFavorite, toggleFavorite } = useFavorites(product.id);
 
   return (
-    <article className="group cursor-pointer overflow-hidden">
-      <div className="relative aspect-4/5 overflow-hidden bg-neutral-100">
+    <article className="group cursor-pointer overflow-hidden rounded-xl">
+      <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-neutral-100">
         {image ? (
           <img
             src={image.url}
@@ -24,31 +26,49 @@ export function ProductCard({ product }: ProductCardProps) {
             className="absolute size-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute size-full grid place-items-center">
+          <div className="absolute grid size-full place-items-center">
             No image
           </div>
         )}
 
         {product.featured && (
-          <span className="hidden sm:block absolute left-3 top-3 bg-yellow-200 text-yellow-800 text-xs tracking-wider px-3 py-1 font-medium uppercase shadow-sm rounded-sm">
+          <span className="absolute top-2 left-2 rounded-sm bg-yellow-800 px-2 py-1 text-[10px] font-medium tracking-wider text-white uppercase shadow-sm sm:top-3 sm:left-3 sm:px-3 sm:text-xs">
             Featured
           </span>
         )}
 
-        <span className="absolute bg-white p-2 rounded-full right-1.5 sm:right-3 top-1.5 sm:top-3 shadow-sm">
-          <Heart className="size-4" />
-        </span>
+        <button
+          type="button"
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={isFavorite}
+          onClick={toggleFavorite}
+          className="absolute top-1.5 right-1.5 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 sm:top-3 sm:right-3"
+        >
+          <Heart
+            className={`size-5 ${
+              isFavorite ? "fill-red-500 text-red-500" : ""
+            }`}
+          />
+        </button>
 
-        <div className="hidden sm:flex absolute bottom-3 left-3 p-2 sm:px-3 bg-white rounded-full items-center gap-1 shadow-sm">
-          <Plus className="size-4" />{" "}
-          <span className="text-xs font-medium">Add to cart</span>
-        </div>
+        <button
+          type="button"
+          aria-label={`Add ${product.name} to cart`}
+          className="absolute bottom-2 left-2 flex cursor-pointer items-center gap-1 rounded-full bg-white p-2 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:px-3"
+        >
+          <Plus className="size-4" />
+          <span className="hidden text-xs font-medium sm:inline">
+            Add to cart
+          </span>
+        </button>
       </div>
 
-      <div className="py-3 sm:py-4 group-hover:opacity-80 transition-opacity duration-300 text-sm sm:text-base">
+      <div className="pt-3 text-sm sm:pt-4 sm:text-base">
         <h2 className="font-semibold uppercase">{product.name}</h2>
-        <p className="">{priceFormatter.format(product.price)}</p>
+        <p>{priceFormatter.format(product.price)}</p>
       </div>
     </article>
   );
-}
+};
+
+export default ProductCard;
