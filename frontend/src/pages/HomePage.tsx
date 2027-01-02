@@ -78,17 +78,16 @@ const HomePage = () => {
             {/* CTA BUTTONS */}
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600 sm:px-6 sm:py-3"
+                to="/new"
+                className="inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider uppercase duration-200 hover:bg-yellow-400 sm:px-6 sm:py-3"
               >
-                Shop collection
-                <ArrowRight className="size-4" />
+                New In Products <ArrowRight className="size-4" />
               </Link>
               <Link
-                to="/new"
-                className="inline-flex items-center rounded-full bg-neutral-500 px-4 py-2 text-sm font-medium tracking-wider uppercase duration-200 hover:bg-neutral-600 sm:px-6 sm:py-3"
+                to="/products"
+                className="inline-flex items-center rounded-full bg-emerald-800 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-emerald-700 sm:px-6 sm:py-3"
               >
-                New In
+                Shop collection
               </Link>
             </div>
           </div>

@@ -1,10 +1,12 @@
 import { Resend } from "resend";
 import { env } from "../config/env.js";
 import { renderContactEmail } from "../emails/renderContactEmail.js";
+import { renderOrderConfirmationEmail } from "../emails/renderOrderConfirmationEmail.js";
 import {
   CONTACT_TOPICS,
   type ContactMessageInput,
 } from "../types/contact.types.js";
+import type { OrderConfirmationInput } from "../types/order.types.js";
 import { HttpError } from "../utils/httpError.js";
 
 const getResendClient = () => {
@@ -38,5 +40,29 @@ export const sendContactEmail = async (input: ContactMessageInput) => {
       console.error(error.message);
     }
     throw new HttpError(502, "Could not send the message.");
+  }
+};
+
+/** Sends a styled order confirmation with purchased products to the customer. */
+export const sendOrderConfirmationEmail = async (
+  input: OrderConfirmationInput,
+) => {
+  const resend = getResendClient();
+  const { html, text } = await renderOrderConfirmationEmail(input);
+
+  const { error } = await resend.emails.send({
+    from: env.contactFromEmail,
+    to: input.customerEmail,
+    replyTo: env.contactToEmail,
+    subject: `Velora order ${input.orderNumber} confirmed`,
+    html,
+    text,
+  });
+
+  if (error) {
+    if (env.nodeEnv !== "production") {
+      console.error(error.message);
+    }
+    throw new HttpError(502, "Could not send the order confirmation.");
   }
 };

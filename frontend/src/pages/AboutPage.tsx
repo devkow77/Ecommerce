@@ -59,11 +59,6 @@ const notes: Note[] = [
   },
 ] as const;
 
-const primaryButtonClass =
-  "inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600 sm:px-6 sm:py-3";
-const secondaryButtonClass =
-  "inline-flex items-center rounded-full bg-neutral-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-neutral-600 sm:px-6 sm:py-3";
-
 /** Picks distinct catalog photos for the story and gallery blocks. */
 const pickAboutImages = (products: Product[]) => {
   const withImages = products.filter((product) => product.images[0]);
@@ -76,7 +71,9 @@ const pickAboutImages = (products: Product[]) => {
   ];
 
   const story = pool[0];
-  const gallery = pool.filter((product) => product.id !== story?.id).slice(0, 4);
+  const gallery = pool
+    .filter((product) => product.id !== story?.id)
+    .slice(0, 4);
 
   return {
     story,
@@ -111,12 +108,17 @@ const AboutPage = () => {
               pieces that move from weekday mornings to slower weekends.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/products" className={primaryButtonClass}>
-                Shop collection
-                <ArrowRight className="size-4" />
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-400 sm:px-6 sm:py-3"
+              >
+                Contact with us <ArrowRight className="size-4" />
               </Link>
-              <Link to="/contact" className={secondaryButtonClass}>
-                Contact
+              <Link
+                to="/products"
+                className="inline-flex items-center rounded-full bg-emerald-800 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-emerald-700 sm:px-6 sm:py-3"
+              >
+                collection
               </Link>
             </div>
           </div>
@@ -262,11 +264,17 @@ const AboutPage = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/products" className={primaryButtonClass}>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-emerald-700 sm:px-6 sm:py-3"
+            >
               Shop collection
               <ArrowRight className="size-4" />
             </Link>
-            <Link to="/size-guide" className={secondaryButtonClass}>
+            <Link
+              to="/size-guide"
+              className="inline-flex items-center rounded-full bg-black px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-black/80 sm:px-6 sm:py-3"
+            >
               Size guide
             </Link>
           </div>

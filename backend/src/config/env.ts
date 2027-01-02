@@ -8,5 +8,11 @@ export const env = {
   contactToEmail,
   contactFromEmail:
     process.env.CONTACT_FROM_EMAIL?.trim() || "Velora <onboarding@resend.dev>",
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY?.trim() ?? "",
+  stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() ?? "",
+  contentfulSpaceId: process.env.CONTENTFUL_SPACE_ID?.trim() ?? "",
+  contentfulAccessToken: process.env.CONTENTFUL_ACCESS_TOKEN?.trim() ?? "",
+  contentfulEnvironment:
+    process.env.CONTENTFUL_ENVIRONMENT?.trim() || "master",
   nodeEnv: process.env.NODE_ENV ?? "development",
 } as const;

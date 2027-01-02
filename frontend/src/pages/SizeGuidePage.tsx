@@ -176,9 +176,6 @@ const capColumns: Column<CapRow>[] = [
   { key: "head", label: "Head circumference (cm)" },
 ];
 
-const primaryButtonClass =
-  "inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600 sm:px-6 sm:py-3";
-
 interface SizeTableProps<T extends { size: string }> {
   columns: Column<T>[];
   rows: T[];
@@ -191,11 +188,7 @@ const SizeTable = <T extends { size: string }>({
 }: SizeTableProps<T>) => {
   return (
     <div className="overflow-x-auto">
-      <table
-        className={`w-full text-left text-sm ${
-          columns.length > 2 ? "min-w-xl" : ""
-        }`}
-      >
+      <table className="w-full min-w-xl text-left text-sm">
         <thead>
           <tr className="border-b border-neutral-200">
             {columns.map((column) => (
@@ -343,21 +336,22 @@ const SizeGuidePage = () => {
         </Container>
       </section>
 
-      <section className="border-t border-neutral-200 bg-black/5 py-10 sm:py-16">
+      <section className="border-t border-emerald-950/10 bg-emerald-950/5 py-10 sm:py-16">
         <Container className="flex max-w-5xl flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-2">
             <p className="text-sm font-medium tracking-wider uppercase md:text-base">
               Still unsure
             </p>
-            <h2 className="text-2xl font-bold md:text-4xl">
-              Ask us about fit
-            </h2>
+            <h2 className="text-2xl font-bold md:text-4xl">Ask us about fit</h2>
             <p className="max-w-lg text-sm text-neutral-600 md:text-base">
               Write with your measurements or the piece you are looking at, and
               we will help you choose a size.
             </p>
           </div>
-          <Link to="/contact" className={primaryButtonClass}>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-400 sm:px-6 sm:py-3"
+          >
             Contact
             <ArrowRight className="size-4" />
           </Link>

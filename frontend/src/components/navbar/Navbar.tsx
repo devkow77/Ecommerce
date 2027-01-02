@@ -29,7 +29,7 @@ const Navbar = () => {
         {/* LOGO */}
         <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>
           <img
-            src="./images/logo.png"
+            src="/images/logo.png"
             alt="Wearland logo"
             className="size-18 object-contain object-center"
           />
@@ -41,9 +41,7 @@ const Navbar = () => {
             <NavigationMenuItem value="shop">
               <NavigationMenuTrigger
                 className={`tracking-wider uppercase ${
-                  pathname === "/products" || pathname === "/size-guide"
-                    ? "font-bold"
-                    : ""
+                  pathname === "/products" ? "font-bold" : ""
                 }`}
               >
                 Shop
@@ -86,15 +84,6 @@ const Navbar = () => {
                       </NavigationMenuLink>
                     </li>
                   ))}
-                  <li>
-                    <NavigationMenuLink
-                      asChild
-                      active={pathname === "/size-guide"}
-                      className={pathname === "/size-guide" ? "font-bold" : ""}
-                    >
-                      <Link to="/size-guide">Size guide</Link>
-                    </NavigationMenuLink>
-                  </li>
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
@@ -120,6 +109,18 @@ const Navbar = () => {
                 }`}
               >
                 <Link to="/about">About</Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                asChild
+                active={pathname === "/size-guide"}
+                className={`${navigationMenuTriggerStyle()} tracking-wider uppercase ${
+                  pathname === "/size-guide" ? "font-bold" : ""
+                }`}
+              >
+                <Link to="/size-guide">Size guide</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
 

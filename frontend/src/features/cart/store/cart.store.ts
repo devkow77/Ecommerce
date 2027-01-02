@@ -13,6 +13,7 @@ interface CartState {
   removeItem: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   setCartOpen: (isOpen: boolean) => void;
+  clearCart: () => void;
 }
 
 export const useCartStore = create<CartState>()(
@@ -56,6 +57,7 @@ export const useCartStore = create<CartState>()(
           };
         }),
       setCartOpen: (isOpen) => set({ isOpen }),
+      clearCart: () => set({ items: [], isOpen: false }),
     }),
     {
       name: "cart",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import {
@@ -12,6 +13,10 @@ import {
 import { useCartCount } from "@/features/cart/hooks/useCart";
 import { useCartStore } from "@/features/cart/store/cart.store";
 import { useProducts } from "@/features/products/hooks";
+import {
+  FREE_SHIPPING_THRESHOLD,
+  getShippingAmount,
+} from "@/features/cart/shipping";
 
 const priceFormatter = new Intl.NumberFormat("pl-PL", {
   style: "currency",
@@ -19,6 +24,7 @@ const priceFormatter = new Intl.NumberFormat("pl-PL", {
 });
 
 const shoppingPaths = ["/", "/products", "/new", "/favorites"];
+const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
 
 const ShoppingCartSheet = () => {
   const navigate = useNavigate();
@@ -30,12 +36,49 @@ const ShoppingCartSheet = () => {
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const { data: products = [], isPending } = useProducts();
+  const [isPaying, setIsPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
 
   const handleBackToShopping = () => {
     setCartOpen(false);
 
     if (!shoppingPaths.includes(pathname)) {
       navigate("/products");
+    }
+  };
+
+  const handleGoToPayment = async () => {
+    setIsPaying(true);
+    setPaymentError("");
+
+    try {
+      const response = await fetch(`${apiUrl}/api/checkout`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          items: items.map((item) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+      const data = (await response.json()) as {
+        url?: string;
+        message?: string;
+      };
+
+      if (!response.ok || !data.url) {
+        throw new Error(data.message || "Could not start checkout.");
+      }
+
+      window.location.assign(data.url);
+    } catch (error) {
+      setPaymentError(
+        error instanceof Error ? error.message : "Could not start checkout.",
+      );
+      setIsPaying(false);
     }
   };
 
@@ -49,9 +92,15 @@ const ShoppingCartSheet = () => {
     return [{ ...item, product }];
   });
 
-  const total = cartProducts.reduce(
+  const subtotal = cartProducts.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0,
+  );
+  const shippingAmount = getShippingAmount(subtotal);
+  const total = subtotal + shippingAmount;
+  const remainingForFreeShipping = Math.max(
+    0,
+    FREE_SHIPPING_THRESHOLD - subtotal,
   );
   const isEmpty = !isPending && cartProducts.length === 0;
 
@@ -168,22 +217,49 @@ const ShoppingCartSheet = () => {
 
         {!isEmpty && !isPending ? (
           <SheetFooter className="border-t border-neutral-200">
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium tracking-wider uppercase">Total</span>
-              <span className="text-base font-semibold">
-                {priceFormatter.format(total)}
-              </span>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-neutral-600">Subtotal</span>
+                <span>{priceFormatter.format(subtotal)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-neutral-600">Shipping</span>
+                <span>
+                  {shippingAmount === 0
+                    ? "Free"
+                    : priceFormatter.format(shippingAmount)}
+                </span>
+              </div>
+              {remainingForFreeShipping > 0 ? (
+                <p className="text-xs text-neutral-500">
+                  Add {priceFormatter.format(remainingForFreeShipping)} more for
+                  free shipping.
+                </p>
+              ) : null}
+              <div className="flex items-center justify-between pt-1">
+                <span className="font-medium tracking-wider uppercase">
+                  Total
+                </span>
+                <span className="text-base font-semibold">
+                  {priceFormatter.format(total)}
+                </span>
+              </div>
             </div>
+            {paymentError ? (
+              <p className="text-sm text-red-600">{paymentError}</p>
+            ) : null}
             <button
               type="button"
-              className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-yellow-500 px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600"
+              onClick={handleGoToPayment}
+              disabled={isPaying}
+              className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-emerald-800 px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Go to payment
+              {isPaying ? "Redirecting..." : "Go to payment"}
             </button>
             <button
               type="button"
               onClick={handleBackToShopping}
-              className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-neutral-500 px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-neutral-600"
+              className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-black px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-black/80"
             >
               Back to shopping
             </button>

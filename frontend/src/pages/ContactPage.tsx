@@ -36,6 +36,8 @@ const STORE = {
   phone: "+48 22 100 20 30",
   email: "velora@example.com",
   mapsQuery: "Marszałkowska 140, Warszawa",
+  mapsLat: 52.2371749,
+  mapsLng: 21.0079191,
 } as const;
 
 const storeDetails: StoreDetail[] = [
@@ -85,12 +87,8 @@ const fieldClass =
   "w-full rounded-lg border border-neutral-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:ring-2 focus:ring-black/5";
 const labelClass =
   "text-xs font-medium tracking-wider text-neutral-500 uppercase";
-const primaryButtonClass =
-  "inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600 sm:px-6 sm:py-3";
-const secondaryButtonClass =
-  "inline-flex items-center rounded-full bg-neutral-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-neutral-600 sm:px-6 sm:py-3";
 
-const mapsEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(STORE.mapsQuery)}&hl=en&z=16&output=embed`;
+const mapsEmbedSrc = `https://maps.google.com/maps?q=${STORE.mapsLat},${STORE.mapsLng}&hl=en&z=16&output=embed`;
 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE.mapsQuery)}`;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -200,7 +198,10 @@ const ContactPage = () => {
               also visit the store on Marszałkowska in Warsaw.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#contact-form" className={primaryButtonClass}>
+              <a
+                href="#contact-form"
+                className="inline-flex items-center gap-2 rounded-full bg-yellow-500 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-400 sm:px-6 sm:py-3"
+              >
                 Send a message
                 <ArrowRight className="size-4" />
               </a>
@@ -208,7 +209,7 @@ const ContactPage = () => {
                 href={mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={secondaryButtonClass}
+                className="inline-flex items-center rounded-full bg-emerald-800 px-4 py-2 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-emerald-700 sm:px-6 sm:py-3"
               >
                 Open in Maps
               </a>
@@ -437,7 +438,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-yellow-500 px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-600 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-yellow-500 px-5 py-2.5 text-sm font-medium tracking-wider text-white uppercase duration-200 hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSending ? "Sending..." : "Send message"}
                   {!isSending && <ArrowRight className="size-4" />}
@@ -471,7 +472,7 @@ const ContactPage = () => {
               <ArrowRight className="size-4" />
             </a>
           </div>
-          <div className="overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
+          <div className="relative overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
             <iframe
               title={`${STORE.name} store location on Google Maps`}
               src={mapsEmbedSrc}
@@ -480,6 +481,9 @@ const ContactPage = () => {
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
+            <p className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-y-[1.15rem] translate-x-3 text-sm font-medium text-[#c5221f] [text-shadow:0_0_3px_#fff,0_0_6px_#fff]">
+              Velora Shop
+            </p>
           </div>
         </Container>
       </section>

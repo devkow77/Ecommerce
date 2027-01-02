@@ -16,7 +16,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-email": "^6.11.24",
-    "resend": "^6.51.3"
+    "resend": "^6.51.3",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

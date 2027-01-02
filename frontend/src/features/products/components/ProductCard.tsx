@@ -25,7 +25,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             src={image.url}
             alt={image.alt}
             loading="lazy"
-            className="absolute size-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="absolute size-full object-cover transition-transform duration-300 group-hover:scale-110"
           />
         ) : (
           <div className="absolute grid size-full place-items-center">
@@ -34,7 +34,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         )}
 
         {product.featured && (
-          <span className="absolute top-2 left-2 rounded-sm bg-yellow-800 px-2 py-1 text-[10px] font-medium tracking-wider text-white uppercase shadow-sm sm:top-3 sm:left-3 sm:px-3 sm:text-xs">
+          <span className="absolute top-2 left-2 rounded-sm bg-yellow-600 px-2 py-1 text-[10px] font-medium tracking-wider text-white uppercase shadow-sm sm:top-3 sm:left-3 sm:px-3 sm:text-xs">
             Featured
           </span>
         )}
@@ -57,7 +57,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           type="button"
           aria-label={`Add ${product.name} to cart`}
           onClick={() => addToCart(product.id)}
-          className="absolute bottom-2 left-2 flex cursor-pointer items-center gap-1 rounded-full bg-white p-2 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:px-3"
+          className="absolute bottom-2 left-2 flex cursor-pointer items-center gap-1 rounded-full bg-white p-2 shadow-sm transition-colors duration-300 hover:bg-emerald-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:px-3"
         >
           <Plus className="size-4" />
           <span className="hidden text-xs font-medium sm:inline">

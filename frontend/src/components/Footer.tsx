@@ -20,7 +20,7 @@ const helpLinks: Link[] = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-black/10 bg-black/5 text-neutral-600">
+    <footer className="border-t border-emerald-950/10 bg-emerald-950/5 text-neutral-600">
       <Container className="grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
         {/* FIRST COLUMN */}
         <div className="space-y-4">
@@ -29,7 +29,7 @@ const Footer = () => {
             className="flex items-center gap-2 text-sm font-semibold uppercase md:text-base"
           >
             <img
-              src="./images/logo.png"
+              src="/images/logo.png"
               alt="Wearland logo"
               className="size-18 object-contain object-center"
             />

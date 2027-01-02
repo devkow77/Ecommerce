@@ -8,6 +8,8 @@ import {
 import { AnnouncementBar, Footer, Navbar } from "./components";
 import {
   AboutPage,
+  CheckoutCancelPage,
+  CheckoutSuccessPage,
   ContactPage,
   FavouritesPage,
   HomePage,
@@ -45,6 +47,8 @@ const App = () => {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/size-guide" element={<SizeGuidePage />} />
+            <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
+            <Route path="/checkout/cancel" element={<CheckoutCancelPage />} />
           </Routes>
         </div>
         {/* FOOTER */}

@@ -10,9 +10,7 @@ export const errorHandler = (
 ) => {
   const statusCode = error instanceof HttpError ? error.statusCode : 500;
   const message =
-    error instanceof HttpError
-      ? error.message
-      : "Could not send the message.";
+    error instanceof HttpError ? error.message : "Something went wrong.";
 
   if (env.nodeEnv !== "production") {
     console.error(error);
