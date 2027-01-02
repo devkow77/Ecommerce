@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Container } from "@/components";
 import {
   NavigationMenu,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import useFavoriteIds from "@/features/favorites/hooks/useFavorites";
 import { useCategories } from "@/features/products/hooks";
+import ShoppingCartSheet from "./ShoppingCartSheet";
 import { MobileMenuButton, MobileNav } from "./index";
 
 const Navbar = () => {
@@ -21,13 +22,12 @@ const Navbar = () => {
   const { pathname, search } = useLocation();
   const selectedCategory = new URLSearchParams(search).get("category");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <nav className="border-b border-black/10 bg-white">
       <Container className="flex w-full items-center justify-between gap-4">
         {/* LOGO */}
-        <Link to="/" onClick={closeMobileMenu}>
+        <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>
           <img
             src="./images/logo.png"
             alt="Wearland logo"
@@ -141,7 +141,7 @@ const Navbar = () => {
         <div className="flex items-center gap-1">
           <Link
             to="/favorites"
-            onClick={closeMobileMenu}
+            onClick={() => setIsMobileMenuOpen(false)}
             aria-label={
               favoriteIds.length > 0
                 ? `Favorites (${favoriteIds.length})`
@@ -166,23 +166,16 @@ const Navbar = () => {
               </span>
             )}
           </Link>
-
-          <button
-            type="button"
-            aria-label="Cart"
-            className="flex size-10 cursor-pointer items-center justify-center rounded-full text-black"
-          >
-            <ShoppingBag className="size-6" />
-          </button>
-
+          <ShoppingCartSheet />
           <MobileMenuButton
             isOpen={isMobileMenuOpen}
             onToggle={() => setIsMobileMenuOpen((current) => !current)}
           />
         </div>
       </Container>
-
-      {isMobileMenuOpen && <MobileNav onNavigate={closeMobileMenu} />}
+      {isMobileMenuOpen && (
+        <MobileNav onNavigate={() => setIsMobileMenuOpen(false)} />
+      )}
     </nav>
   );
 };

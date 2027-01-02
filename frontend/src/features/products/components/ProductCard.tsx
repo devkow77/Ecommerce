@@ -1,5 +1,6 @@
 import type { Product } from "../types/product.types";
 import { Heart, Plus } from "lucide-react";
+import { useAddToCart } from "@/features/cart/hooks/useCart";
 import { useFavorites } from "@/features/favorites/hooks/useFavorites";
 
 interface ProductCardProps {
@@ -14,6 +15,7 @@ const priceFormatter = new Intl.NumberFormat("pl-PL", {
 const ProductCard = ({ product }: ProductCardProps) => {
   const image = product.images[0];
   const { isFavorite, toggleFavorite } = useFavorites(product.id);
+  const addToCart = useAddToCart();
 
   return (
     <article className="group cursor-pointer overflow-hidden rounded-xl">
@@ -54,6 +56,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         <button
           type="button"
           aria-label={`Add ${product.name} to cart`}
+          onClick={() => addToCart(product.id)}
           className="absolute bottom-2 left-2 flex cursor-pointer items-center gap-1 rounded-full bg-white p-2 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:px-3"
         >
           <Plus className="size-4" />
