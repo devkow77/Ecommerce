@@ -71,7 +71,7 @@ const FavouritesPage = () => {
             </p>
             <Link
               to="/products"
-              className="mt-6 inline-flex items-center bg-black px-6 py-3 text-sm font-medium tracking-wider text-white uppercase transition hover:bg-neutral-800"
+              className="mt-6 inline-flex items-center rounded-full bg-black px-6 py-3 text-sm font-medium tracking-wider text-white uppercase transition hover:bg-neutral-800"
             >
               Browse products
             </Link>

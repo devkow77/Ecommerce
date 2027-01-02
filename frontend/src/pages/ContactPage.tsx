@@ -118,18 +118,21 @@ const validateForm = (values: FormValues): FormErrors => {
   return errors;
 };
 
+const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+
 const ContactPage = () => {
   const [values, setValues] = useState<FormValues>(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const updateField = (field: keyof FormValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validateForm(values);
 
@@ -139,16 +142,39 @@ const ContactPage = () => {
     }
 
     setIsSending(true);
-    window.setTimeout(() => {
-      setIsSending(false);
+    setSubmitError("");
+
+    try {
+      const response = await fetch(`${apiUrl}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          topic: values.topic,
+          orderNumber: values.orderNumber.trim(),
+          message: values.message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not send the message.");
+      }
+
       setIsSent(true);
-    }, 600);
+    } catch {
+      setSubmitError("Could not send your message. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const resetForm = () => {
     setValues(emptyForm);
     setErrors({});
     setIsSent(false);
+    setSubmitError("");
   };
 
   return (
@@ -248,7 +274,7 @@ const ContactPage = () => {
 
       <section
         id="contact-form"
-        className="scroll-mt-28 border-y border-neutral-200 bg-black/5 py-10 sm:py-16"
+        className="scroll-mt-28 border-y border-neutral-200 bg-emerald-950 py-10 text-white sm:py-16"
       >
         <Container className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div className="space-y-4">
@@ -258,16 +284,19 @@ const ContactPage = () => {
             <h2 className="text-2xl font-bold md:text-4xl">
               Tell us how we can help
             </h2>
-            <p className="text-sm text-neutral-600 md:text-base">
+            <p className="text-sm text-white/80 md:text-base">
               Use the form for orders, returns, and product questions. Include
               an order number if you have one, so we can find it quickly.
             </p>
-            <ul className="space-y-3 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
+            <ul className="space-y-3 border-t border-white/20 pt-4 text-sm text-white/80">
               <li>Free shipping on orders from 200 zł across Poland.</li>
               <li>Unworn pieces can be returned within 30 days.</li>
               <li>
                 Need measurements first? Check the{" "}
-                <Link to="/size-guide" className="font-medium text-black underline">
+                <Link
+                  to="/size-guide"
+                  className="font-medium text-white underline"
+                >
                   size guide
                 </Link>
                 .
@@ -275,7 +304,7 @@ const ContactPage = () => {
             </ul>
           </div>
 
-          <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-8">
+          <div className="rounded-xl bg-white p-5 text-neutral-900 shadow-sm ring-1 ring-black/5 sm:p-8">
             {isSent ? (
               <div className="space-y-4">
                 <p className="text-sm font-medium tracking-wider uppercase">
@@ -400,6 +429,10 @@ const ContactPage = () => {
                     <p className="text-xs text-red-700">{errors.message}</p>
                   )}
                 </label>
+
+                {submitError && (
+                  <p className="text-sm text-red-700">{submitError}</p>
+                )}
 
                 <button
                   type="submit"
